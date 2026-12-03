@@ -2836,8 +2836,8 @@ when isMainModule:
     displayError(error)
   finally:
     try:
-      let folder = getNimbleTempDir()
-      if opt.shouldRemoveTmp(folder):
+      let folder = madeNimbleTempDir()
+      if folder.len > 0 and opt.shouldRemoveTmp(folder):
         removeDir(folder)
     except CatchableError as error:
       displayWarning("Couldn't remove Nimble's temp dir")
